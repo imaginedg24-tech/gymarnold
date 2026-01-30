@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - Gym Fitness</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-body">
+    <nav class="navbar">
+        <div class="logo">ADMIN<span>GYM</span></div>
+        <div class="nav-right">
+            <button id="btn-nuevo-manual" class="btn-nuevo">+ SOCIO</button>
+            <select id="filtro-mes" class="select-mes">
+                <option value="todos">Todos los meses</option>
+                <option value="0">Enero</option>
+                <option value="1">Febrero</option>
+                <option value="2">Marzo</option>
+                <option value="3">Abril</option>
+                <option value="4">Mayo</option>
+                <option value="5">Junio</option>
+                <option value="6">Julio</option>
+                <option value="7">Agosto</option>
+                <option value="8">Septiembre</option>
+                <option value="9">Octubre</option>
+                <option value="10">Noviembre</option>
+                <option value="11">Diciembre</option>
+            </select>
+            <button id="btn-logout" class="btn-admin-nav">SALIR</button>
+        </div>
+    </nav>
+
+    <div class="container-admin">
+        <!-- DASHBOARD MATERIAL GRID -->
+        <div class="stats-grid">
+            <!-- Card 1: Recaudación -->
+            <div class="material-card">
+                <div class="material-icon-box box-success">
+                    <span>$</span>
+                </div>
+                <div class="material-content">
+                    <p class="material-category">Recaudación</p>
+                    <h3 class="material-value" id="caja-total">$0</h3>
+                </div>
+                <div class="material-footer">
+                    <span style="color:#ccc">💰 Ingresos confirmados</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Deuda -->
+            <div class="material-card">
+                <div class="material-icon-box box-danger">
+                    <span>⚠️</span>
+                </div>
+                <div class="material-content">
+                    <p class="material-category">Pendiente</p>
+                    <h3 class="material-value" id="caja-pendiente">$0</h3>
+                </div>
+                <div class="material-footer">
+                    <span style="color:#ccc">📉 Por cobrar</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Morosos -->
+            <div class="material-card">
+                <div class="material-icon-box box-warning">
+                    <span>🚫</span>
+                </div>
+                <div class="material-content">
+                    <p class="material-category">Morosos +10 días</p>
+                    <h3 class="material-value" id="caja-vencidos">0</h3>
+                </div>
+                <div class="material-footer">
+                    <span style="color:#ccc">❗ Requieren acción</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Total Socios -->
+            <div class="material-card">
+                <div class="material-icon-box box-info">
+                    <span>👥</span>
+                </div>
+                <div class="material-content">
+                    <p class="material-category">Socios Activos</p>
+                    <h3 class="material-value" id="caja-socios">0</h3>
+                </div>
+                <div class="material-footer">
+                    <span style="color:#ccc">📊 Total registrados</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">Rendimiento por Actividad</h3>
+        <div class="stats-grid" id="detalle-actividades"></div>
+
+        <h3 class="section-title" style="color: #e74c3c;">Control de Gastos y Balance</h3>
+        <div class="expenses-grid">
+            <!-- Card Gastos Sueldos -->
+            <div class="material-card expenses-card">
+                <div class="card-header-expenses">
+                    <h5>Sueldos Profesores</h5>
+                    <span class="expense-icon">👨‍🏫</span>
+                </div>
+                <div class="inputs-container">
+                    <div class="input-group">
+                        <label>Funcional</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="s-func"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Musculación</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="s-musc"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Crosscircuit</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="s-cross"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>G.A.P.</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="s-gap"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Baile Fit</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="s-baile"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Gastos Servicios -->
+            <div class="material-card expenses-card">
+                <div class="card-header-expenses">
+                    <h5>Servicios y Otros</h5>
+                    <span class="expense-icon">💡</span>
+                </div>
+                <div class="inputs-container">
+                    <div class="input-group">
+                        <label>Luz / Energía</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="g-luz"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Internet</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="g-net"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Varios / Mantenimiento</label>
+                        <div class="input-wrapper"><span>$</span><input type="number" id="g-otros"></div>
+                    </div>
+                </div>
+                <button onclick="calcularBalance()" class="btn-calc-material">CALCULAR BALANCE</button>
+            </div>
+
+            <!-- Card Resultado -->
+            <div class="material-card result-card-material">
+                <h5>GANANCIA NETA</h5>
+                <div class="result-details">
+                    <p>Total Ingresos: <span id="res-ingresos" class="res-value ok">$0</span></p>
+                    <p>Total Gastos: <span id="res-gastos" class="res-value danger">$0</span></p>
+                </div>
+                <hr>
+                <h2 id="res-neta">$0</h2>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="input-busqueda" placeholder="🔍 Buscar socio por DNI o Nombre...">
+        </div>
+
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Socio</th>
+                    <th>DNI</th>
+                    <th>Actividades</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Cuota</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="lista-alumnos"></tbody>
+        </table>
+    </div>
+
+    <!-- Modal Cobro -->
+    <div id="modal-cobro" class="modal">
+        <div class="modal-content glass">
+            <h3>REGISTRAR PAGO</h3>
+            <p id="nombre-socio-pago" style="color: var(--primary); font-weight: bold;"></p>
+            <div id="lista-actividades-pago" class="checkbox-container"></div>
+            <button id="btn-confirmar-pago" class="btn-submit">CONFIRMAR PAGO</button>
+            <button type="button" class="btn-cancel" onclick="cerrarModalCobro()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Socio -->
+    <div id="modal-manual" class="modal">
+        <div class="modal-content glass">
+            <h3>NUEVO SOCIO</h3>
+            <form id="form-manual">
+                <input type="text" id="m-nombre" placeholder="Nombre" required>
+                <input type="number" id="m-dni" placeholder="DNI" required>
+                <input type="tel" id="m-telefono" placeholder="WhatsApp" required>
+                <div class="checkbox-container">
+                    <label class="check-item"><input type="checkbox" name="m-act" value="Circuito Funcional"> Circuito
+                        Funcional</label>
+                    <label class="check-item"><input type="checkbox" name="m-act" value="Musculación">
+                        Musculación</label>
+                    <label class="check-item"><input type="checkbox" name="m-act" value="Crosscircuit">
+                        Crosscircuit</label>
+                    <label class="check-item"><input type="checkbox" name="m-act" value="G.A.P."> G.A.P.</label>
+                    <label class="check-item"><input type="checkbox" name="m-act" value="Baile Fitness"> Baile
+                        Fitness</label>
+                </div>
+                <button type="submit" class="btn-submit">GUARDAR SOCIO</button>
+                <button type="button" class="btn-cancel"
+                    onclick="document.getElementById('modal-manual').style.display='none'">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        // ========== VERIFICAR SESIÓN ==========
+        async function checkSession() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                window.location.href = "index.html";
+            }
+        }
+        checkSession();
+
+        // ========== LOGOUT ==========
+        document.getElementById('btn-logout').onclick = async () => {
+            await supabase.auth.signOut();
+            window.location.href = "index.html";
+        };
+
+        // ========== CONFIGURACIÓN ==========
+        const PRECIOS = {
+            "Circuito Funcional": 12000,
+            "Musculación": 15000,
+            "Crosscircuit": 13000,
+            "G.A.P.": 11000,
+            "Baile Fitness": 10000
+        };
+
+        let inscriptos = [];
+        let socioSeleccionadoId = null;
+
+        // ========== MODAL NUEVO SOCIO ==========
+        document.getElementById('btn-nuevo-manual').onclick = () => {
+            document.getElementById('modal-manual').style.display = 'flex';
+        };
+
+        document.getElementById('form-manual').onsubmit = async (e) => {
+            e.preventDefault();
+            const curs = Array.from(document.querySelectorAll('input[name="m-act"]:checked')).map(cb => cb.value);
+
+            const nuevoSocio = {
+                nombre: document.getElementById('m-nombre').value,
+                dni: document.getElementById('m-dni').value,
+                telefono: document.getElementById('m-telefono').value,
+                cursos: curs,
+                pagados: []
+            };
+
+            const { error } = await supabase.from('inscripciones').insert([nuevoSocio]);
+
+            if (error) {
+                alert("Error al guardar: " + error.message);
+            } else {
+                e.target.reset();
+                document.getElementById('modal-manual').style.display = 'none';
+                cargarDatos();
+            }
+        };
+
+        // ========== COBRO ==========
+        window.abrirModalCobro = (id) => {
+            socioSeleccionadoId = id;
+            const socio = inscriptos.find(s => s.id === id);
+            if (!socio) return;
+
+            document.getElementById('nombre-socio-pago').innerText = socio.nombre;
+            const container = document.getElementById('lista-actividades-pago');
+            container.innerHTML = "";
+
+            const actividadesSocio = socio.cursos || [];
+            const actividadesPagadas = socio.pagados || [];
+
+            actividadesSocio.forEach(act => {
+                const isChecked = actividadesPagadas.includes(act) ? "checked" : "";
+                container.innerHTML += `<label class="check-item"><input type="checkbox" class="check-pago" value="${act}" ${isChecked}> ${act}</label>`;
+            });
+            document.getElementById('modal-cobro').style.display = 'flex';
+        };
+
+        window.cerrarModalCobro = () => {
+            document.getElementById('modal-cobro').style.display = 'none';
+            socioSeleccionadoId = null;
+        };
+
+        document.getElementById('btn-confirmar-pago').onclick = async () => {
+            if (!socioSeleccionadoId) return;
+
+            const checks = document.querySelectorAll('.check-pago:checked');
+            const seleccionados = Array.from(checks).map(c => c.value);
+            const mesActual = new Date().getMonth(); // 0-11
+
+            const { error } = await supabase
+                .from('inscripciones')
+                .update({
+                    pagados: seleccionados,
+                    mes_pago: mesActual  // Guardar en qué mes se pagó
+                })
+                .eq('id', socioSeleccionadoId);
+
+            if (error) {
+                alert("Error al actualizar pago: " + error.message);
+            } else {
+                cerrarModalCobro();
+                cargarDatos();
+            }
+        };
+
+        // ========== ELIMINAR ==========
+        window.eliminar = async (id) => {
+            if (confirm("¿Eliminar socio permanentemente?")) {
+                const { error } = await supabase.from('inscripciones').delete().eq('id', id);
+                if (error) alert("Error al eliminar: " + error.message);
+                else cargarDatos();
+            }
+        };
+
+        // ========== CARGA DE DATOS ==========
+        async function cargarDatos() {
+            const { data, error } = await supabase
+                .from('inscripciones')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error(error);
+                return;
+            }
+            inscriptos = data || [];
+            render();
+        }
+
+        // ========== REALTIME ==========
+        supabase.channel('cambios-inscripciones')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'inscripciones' }, () => {
+                cargarDatos();
+            })
+            .subscribe();
+
+        // ========== RENDERIZADO ==========
+        function render() {
+            // El filtro de mes ya no oculta clientes, solo filtra por búsqueda
+            const busq = document.getElementById('input-busqueda').value.toLowerCase();
+            const diaActual = new Date().getDate();
+
+            // Mostrar TODOS los clientes, solo filtrar por búsqueda de nombre/DNI
+            const filtered = inscriptos.filter(d => {
+                const cumpleBusqueda = (d.nombre || "").toLowerCase().includes(busq) || (d.dni && d.dni.toString().includes(busq));
+                return cumpleBusqueda;
+            });
+
+            let reporteActividades = {
+                "Circuito Funcional": { n: 0, $: 0 },
+                "Musculación": { n: 0, $: 0 },
+                "Crosscircuit": { n: 0, $: 0 },
+                "G.A.P.": { n: 0, $: 0 },
+                "Baile Fitness": { n: 0, $: 0 }
+            };
+            let totalRecaudado = 0, totalPendiente = 0, totalMorosos = 0;
+            const body = document.getElementById('lista-alumnos');
+            body.innerHTML = "";
+            const mesActual = new Date().getMonth(); // 0-11
+
+            filtered.forEach(d => {
+                const cursosSocio = d.cursos || [];
+                // Si el mes_pago es diferente al mes actual, el pago NO es válido este mes
+                const pagoVigenteEsteMes = (d.mes_pago === mesActual);
+                const pagadosSocio = pagoVigenteEsteMes ? (d.pagados || []) : [];
+
+                let subtotalSocio = 0;
+                let pagadoSocioTotal = 0;
+
+                cursosSocio.forEach(c => {
+                    const precio = PRECIOS[c] || 0;
+                    subtotalSocio += precio;
+
+                    if (!reporteActividades[c]) reporteActividades[c] = { n: 0, $: 0 };
+
+                    reporteActividades[c].n++;
+                    if (pagadosSocio.includes(c)) {
+                        reporteActividades[c].$ += precio;
+                        pagadoSocioTotal += precio;
+                    }
+                });
+
+                totalRecaudado += pagadoSocioTotal;
+                totalPendiente += (subtotalSocio - pagadoSocioTotal);
+
+                const todoPago = pagadosSocio.length === cursosSocio.length && cursosSocio.length > 0;
+                if (!todoPago && diaActual > 10) totalMorosos++;
+
+                const estadoTxt = todoPago ? "Pagado" : (pagadosSocio.length > 0 ? "Parcial" : "Pendiente");
+                const badgeCuota = todoPago ? '<span class="alert-badge ok">AL DÍA</span>' : (diaActual > 10 ? '<span class="alert-badge vencido">VENCIDO</span>' : '<span class="alert-badge x-vencer">PENDIENTE</span>');
+
+                body.innerHTML += `
+                <tr>
+                    <td><strong>${d.nombre}</strong></td>
+                    <td>${d.dni}</td>
+                    <td>${cursosSocio.map(c => {
+                    const style = pagadosSocio.includes(c) ? 'style="border: 2px solid var(--success)"' : '';
+                    return `<span class="badge ${c.toLowerCase().replace(/\s/g, '-')}" ${style}>${c}</span>`
+                }).join(" ")}</td>
+                    <td>$${subtotalSocio.toLocaleString()}</td>
+                    <td><span class="status-label ${todoPago ? 'status-pagado' : 'status-pendiente'}">${estadoTxt}</span></td>
+                    <td>${badgeCuota}</td>
+                    <td>
+                        <button class="btn-pago" onclick="abrirModalCobro('${d.id}')">Cobrar</button>
+                        <button class="btn-delete" onclick="eliminar('${d.id}')">X</button>
+                    </td>
+                </tr>`;
+            });
+
+            // Tarjetas de Actividad
+            const actContainer = document.getElementById('detalle-actividades');
+            actContainer.innerHTML = "";
+            for (let key in reporteActividades) {
+                let colorClass = 'box-primary';
+                if (key.includes('Funcional')) colorClass = 'box-info';
+                if (key.includes('Musculación')) colorClass = 'box-dark';
+                if (key.includes('Cross')) colorClass = 'box-danger';
+                if (key.includes('Baile')) colorClass = 'box-success';
+                if (key.includes('G.A.P')) colorClass = 'box-warning';
+
+                actContainer.innerHTML += `
+                <div class="material-card">
+                    <div class="material-icon-box ${colorClass}">
+                        <span>💪</span>
+                    </div>
+                    <div class="material-content">
+                        <p class="material-category">${key}</p>
+                        <h3 class="material-value">${reporteActividades[key].n} Socios</h3>
+                    </div>
+                    <div class="material-footer">
+                        <span style="color:var(--success)">+$${reporteActividades[key].$.toLocaleString()}</span>
+                        <span style="font-size:0.8rem">&nbsp;recaudados</span>
+                    </div>
+                </div>`;
+            }
+
+            document.getElementById('caja-total').innerText = `$${totalRecaudado.toLocaleString()}`;
+            document.getElementById('caja-pendiente').innerText = `$${totalPendiente.toLocaleString()}`;
+            document.getElementById('caja-vencidos').innerText = totalMorosos;
+            document.getElementById('caja-socios').innerText = filtered.length;
+            window.totalIngresosGlobal = totalRecaudado;
+        }
+
+        // ========== BALANCE ==========
+        window.calcularBalance = () => {
+            const gastos =
+                (parseInt(document.getElementById('s-func').value) || 0) +
+                (parseInt(document.getElementById('s-musc').value) || 0) +
+                (parseInt(document.getElementById('s-cross').value) || 0) +
+                (parseInt(document.getElementById('s-gap').value) || 0) +
+                (parseInt(document.getElementById('s-baile').value) || 0) +
+                (parseInt(document.getElementById('g-luz').value) || 0) +
+                (parseInt(document.getElementById('g-net').value) || 0) +
+                (parseInt(document.getElementById('g-otros').value) || 0);
+
+            const neta = (window.totalIngresosGlobal || 0) - gastos;
+            document.getElementById('res-ingresos').innerText = `$${(window.totalIngresosGlobal || 0).toLocaleString()}`;
+            document.getElementById('res-gastos').innerText = `$${gastos.toLocaleString()}`;
+            document.getElementById('res-neta').innerText = `$${neta.toLocaleString()}`;
+            document.getElementById('res-neta').style.color = neta >= 0 ? '#2ecc71' : '#e74c3c';
+        };
+
+        // ========== EVENTOS ==========
+        document.getElementById('filtro-mes').onchange = render;
+        document.getElementById('input-busqueda').oninput = render;
+
+        // ========== INICIAR ==========
+        cargarDatos();
+    </script>
+</body>
+
+</html>
